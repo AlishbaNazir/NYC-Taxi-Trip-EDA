@@ -1,0 +1,10 @@
+NYC TAXI EDA SUMMARY REPORT
+========================================
+
+Rows: 4145176
+Columns: 21
+Average Fare: 17.8
+Average Distance: 6.58
+Average Passengers: 1.23
+Maximum Fare: 46263.88
+Minimum Fare: -999.0
