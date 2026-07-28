@@ -1,10 +1,21 @@
+import os
 import pandas as pd
 from src.utils import log_step
 
 
 def dataset_overview(df):
     """
-    Print general information about the dataset.
+    Display a general overview of the dataset.
+
+    This function prints the dataset shape, data types,
+    missing values, and duplicate count to provide an
+    initial understanding of the dataset.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== DATASET SHAPE ==========")
@@ -22,7 +33,16 @@ def dataset_overview(df):
 #remoivng duplicate rows 
 def remove_duplicates(df):
     """
-    Remove duplicate rows and report how many were removed.
+    Remove duplicate records from the dataset.
+
+    This function identifies and removes duplicate rows,
+    then logs the number of rows removed.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        pandas.DataFrame: Dataset with duplicate rows removed.
     """
 
     before = len(df)
@@ -44,7 +64,16 @@ def remove_duplicates(df):
 
 def analyze_missing_values(df):
     """
-    Analyze missing values in each column.
+    Analyse missing values in the dataset.
+
+    This function calculates the number of missing values
+    in each column and displays the results.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== MISSING VALUE ANALYSIS ==========\n")
@@ -64,11 +93,19 @@ def analyze_missing_values(df):
             print(f"Percentage     : {percentage:.2f}%")
             print("-" * 40)
 
-
 #  inspecting the missing values         
 def inspect_missing_rows(df):
     """
-    Display sample rows containing missing values.
+    Display rows containing missing values.
+
+    This function helps inspect records with missing data
+    to better understand the pattern of missing values.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== SAMPLE ROWS WITH MISSING VALUES ==========\n")
@@ -84,7 +121,17 @@ def inspect_missing_rows(df):
 #checking negative values
 def check_negative_values(df):
     """
-    Check columns that should never contain negative values.
+    Identify records containing negative numerical values.
+
+    This function checks columns such as fare amount,
+    trip distance, and total amount for invalid
+    negative values.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== NEGATIVE VALUE CHECK ==========\n")
@@ -106,7 +153,16 @@ def check_negative_values(df):
 #checking zero passengers 
 def check_zero_passengers(df):
     """
-    Count trips where passenger_count equals zero.
+    Identify trips with zero passengers.
+
+    This function displays records where the passenger
+    count is zero for further inspection.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== ZERO PASSENGER CHECK ==========\n")
@@ -118,7 +174,16 @@ def check_zero_passengers(df):
 # checking invalid timestamps 
 def check_invalid_timestamps(df):
     """
-    Find trips where dropoff happened before pickup.
+    Identify trips with invalid timestamps.
+
+    This function checks for records where the drop-off
+    time occurs before the pickup time.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== INVALID TIMESTAMPS ==========\n")
@@ -130,12 +195,19 @@ def check_invalid_timestamps(df):
 
     print(f"Invalid trips: {invalid:,}")
 
-
 #inspecting the negative values 
-
 def inspect_negative_fares(df):
     """
-    Display sample rows with negative fares.
+    Display trips containing negative fare values.
+
+    This function identifies invalid fare records
+    for manual inspection.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== NEGATIVE FARES ==========\n")
@@ -149,7 +221,16 @@ def inspect_negative_fares(df):
 # passenger count -=0
 def inspect_zero_passengers(df):
     """
-    Display sample rows where passenger_count is zero.
+    Display trips where the passenger count is zero.
+
+    This function prints the corresponding records
+    for further investigation.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== ZERO PASSENGER ROWS ==========\n")
@@ -159,7 +240,6 @@ def inspect_zero_passengers(df):
     print(f"Total rows: {len(zero_passengers):,}")
 
     print(zero_passengers.head(10))
-
 
 def inspect_invalid_timestamps(df):
     """
@@ -199,7 +279,17 @@ def remove_duplicates(df):
 #handling the invalid timestamps 
 def remove_invalid_timestamps(df):
     """
-    Remove trips where dropoff is before pickup.
+    Remove trips with invalid timestamps.
+
+    This function removes records where the drop-off
+    time is earlier than the pickup time and logs
+    the number of removed rows.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        pandas.DataFrame: Cleaned dataset.
     """
 
     before = len(df)
@@ -224,6 +314,15 @@ def remove_invalid_timestamps(df):
 def handle_missing_values(df):
     """
     Handle missing values in the dataset.
+
+    This function fills or removes missing values
+    according to the project's data cleaning strategy.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        pandas.DataFrame: Dataset after handling missing values.
     """
 
     before = len(df)
@@ -256,7 +355,16 @@ def handle_missing_values(df):
 # verify the cleaning 
 def verify_missing_values(df):
     """
-    Verify that no missing values remain.
+    Verify that missing values have been handled correctly.
+
+    This function checks the dataset after cleaning and
+    reports any remaining missing values.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== AFTER CLEANING ==========\n")
@@ -266,7 +374,17 @@ def verify_missing_values(df):
 
 def fare_summary(df):
     """
-    Display summary statistics for fare_amount.
+    Display descriptive statistics for taxi fares.
+
+    This function prints summary statistics including
+    minimum, maximum, mean, median, and quartiles
+    for the fare amount column.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        None
     """
 
     print("\n========== FARE SUMMARY ==========\n")
@@ -278,7 +396,16 @@ def fare_summary(df):
 
 def detect_fare_outliers(df):
     """
-    Detect outliers in fare_amount using the IQR method.
+    Detect fare outliers using the Interquartile Range (IQR) method.
+
+    This function identifies unusually high or low fare values
+    based on the IQR rule.
+
+    Parameters:
+        df (pandas.DataFrame): Input dataset.
+
+    Returns:
+        pandas.DataFrame: Dataset containing detected outliers.
     """
 
     print("\n========== FARE OUTLIERS ==========\n")
@@ -306,11 +433,18 @@ def detect_fare_outliers(df):
 
     return outliers
 
-import os
-
 def save_cleaned_data(df):
     """
-    Save the cleaned dataset.
+    Save the cleaned dataset to a Parquet file.
+
+    This function writes the processed dataset to the
+    'data/processed' directory for future analysis.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned dataset.
+
+    Returns:
+        None
     """
 
     os.makedirs("data/processed", exist_ok=True)

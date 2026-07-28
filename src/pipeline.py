@@ -46,19 +46,31 @@ from src.analysis import (
     trip_duration_outliers,
     )
 from src.report import generate_report
-from src.business_analysis import (
+from src.business_analysis import(
     peak_vs_slowest_hour,
     weekday_vs_weekend_fare,
     payment_tip_rate,
     average_trip_duration_by_day,
-    fare_per_mile_analysis
-)
+    fare_per_mile_analysis,)
 #file path
 RAW_FILE = "data/raw/yellow_tripdata_2025-03.parquet"
 
 CLEAN_FILE = "data/processed/cleaned_taxi_data.parquet"
 
 def run_cleaning_pipeline():
+    """
+    Execute the complete data cleaning pipeline.
+
+    This function applies all preprocessing steps, including
+    duplicate removal, invalid timestamp removal, missing value
+    handling, and data validation.
+
+    Parameters:
+        df (pandas.DataFrame): Raw taxi dataset.
+
+    Returns:
+        None.
+    """
     df = load_dataset(RAW_FILE)
 
     dataset_overview(df)
@@ -83,6 +95,18 @@ def run_cleaning_pipeline():
     save_cleaned_data(df)
 
 def run_analysis_pipeline():
+    """
+    Execute the exploratory data analysis pipeline.
+
+    This function performs descriptive analysis, business
+    analysis, feature engineering, and visualization generation.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        dict: Summary statistics generated during the analysis.
+    """
     df = load_dataset(CLEAN_FILE)
 
     payment_summary = payment_type_summary(df)
@@ -106,15 +130,12 @@ def run_analysis_pipeline():
     trip_duration_outliers(df)
     corr = correlation_matrix(df)
     peak_vs_slowest_hour(df)
-    peak_vs_slowest_hour(df)
     fare_result = weekday_vs_weekend_fare(df)
     tip_summary = payment_tip_rate(df)
     duration_summary = average_trip_duration_by_day(df)
     fare_summary = fare_per_mile_analysis(df)
 
-
-
-#visualization
+    #visualization
     plot_fare_distribution(df)
     plot_trip_distance_distribution(df)
     plot_passenger_distribution(df)

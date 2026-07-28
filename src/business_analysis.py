@@ -3,7 +3,17 @@ from scipy.stats import ttest_ind
 
 def peak_vs_slowest_hour(df):
     """
-    Compare the busiest and slowest pickup hours.
+    Analyse taxi demand by hour of the day.
+
+    This function identifies the busiest and slowest hours based
+    on the number of trips and calculates the ratio between peak
+    demand and the lowest demand hour.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        peak hour , slow hour 
     """
 
     # Extract hour from pickup time
@@ -46,7 +56,17 @@ def peak_vs_slowest_hour(df):
 
 def weekday_vs_weekend_fare(df):
     """
-    Compare weekday and weekend average fares.
+    Compare average taxi fares between weekdays and weekends.
+
+    This function calculates the average fare for weekday and
+    weekend trips and performs an independent t-test to determine
+    whether the difference is statistically significant.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        weekday , weeked fare 
     """
 
     temp_df = df.copy()
@@ -97,7 +117,17 @@ def weekday_vs_weekend_fare(df):
 
 def payment_tip_rate(df):
     """
-    Find the payment type with the highest average tip rate.
+    Analyse average tip rates for different payment methods.
+
+    This function calculates the average tip rate for each
+    payment type, determines its share of total trips, and
+    identifies the payment method with the highest average tip.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        tip summary
     """
 
     temp_df = df.copy()
@@ -152,6 +182,16 @@ def payment_tip_rate(df):
 def average_trip_duration_by_day(df):
     """
     Calculate the average trip duration for each day of the week.
+
+    This function groups trips by weekday, computes the average
+    trip duration, and identifies the days with the longest and
+    shortest average trips.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        duration summary
     """
 
     temp_df = df.copy()
@@ -190,7 +230,18 @@ def average_trip_duration_by_day(df):
 
 def fare_per_mile_analysis(df):
     """
-    Analyse trips under 2 miles vs. trips 2 miles or longer.
+    Compare fare-per-mile between short and long taxi trips.
+
+    Trips are divided into two groups: under 2 miles and
+    2 miles or more. The function calculates the average
+    fare per mile and the percentage share of trips in
+    each distance category.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        summary
     """
 
     temp_df = df.copy()

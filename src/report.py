@@ -3,7 +3,19 @@ import os
 
 def generate_report(summary):
     """
-    Generate a text summary report.
+    Generate and save a summary report of the taxi data analysis.
+
+    This function writes the key statistics and analytical
+    findings to a text file located in the 'reports' directory.
+    The report provides a concise overview of the dataset and
+    can be shared independently of the source code.
+
+    Parameters:
+        summary (dict): Dictionary containing summary statistics
+                        generated during the analysis.
+
+    Returns:
+        None
     """
 
     os.makedirs("reports", exist_ok=True)

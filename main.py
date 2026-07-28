@@ -1,9 +1,9 @@
 import os 
-import pandas as pd # used for data analysis 
+import pandas as pd  
 from src.utils import load_dataset
-from src.pipeline import (
-    run_cleaning_pipeline,
-    run_analysis_pipeline,)
+from src.pipeline import(
+  run_cleaning_pipeline,
+  run_analysis_pipeline,)
 from src.data_cleaning import( 
   dataset_overview,
   remove_duplicates,
@@ -35,17 +35,24 @@ from src.report import generate_report
 #file path
 RAW_FILE = "data/raw/yellow_tripdata_2025-03.parquet"
 CLEAN_FILE = "data/processed/cleaned_taxi_data.parquet"
-'''
-if os.path.exists(file_path):
-    print("dataset found")
- else:
-    print("dataset not found")
-    exit()
-'''
+
 def main():
-  # Run only the first time
+    """
+    Execute the complete NYC Taxi Data Analysis pipeline.
+
+    Workflow:
+        1. Load cleaned dataset.
+        2. Perform exploratory data analysis.
+        3. Run business analyses.
+        4. Generate visualizations.
+        5. Create summary report.
+
+    Returns:
+        None
+    """
+    #Run only the first time
     # run_cleaning_pipeline()
-  # Run every time
+    # Run every time
     run_analysis_pipeline()
 
 if __name__ == "__main__":

@@ -1,6 +1,16 @@
 import pandas as pd
 def dataset_summary(df):
     """
+     Generate summary statistics for the cleaned taxi dataset.
+
+    This function calculates key metrics such as the total number
+    of trips, average fare, average trip distance, average tip,
+    and other descriptive statistics. The summary is returned as
+    a dictionary for use in report generation.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
     Return a dictionary containing dataset statistics.
     """
 
@@ -18,6 +28,14 @@ def dataset_summary(df):
 
 def payment_type_summary(df):
     """
+     Analyse the distribution of taxi payment methods.
+
+    This function calculates the frequency of each payment type
+    and prints the results for exploratory analysis.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
     Return payment type counts.
     """
 
@@ -45,6 +63,18 @@ def load_zone_lookup():
 
 def top_pickup_locations(df, top_n=10):
 
+    """
+    Identify the top pickup locations based on trip count.
+
+    The function counts the number of trips originating from
+    each pickup location and displays the ten busiest locations.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        pickup
+    """
     lookup = load_zone_lookup()
 
     pickup = (
@@ -67,7 +97,16 @@ def top_pickup_locations(df, top_n=10):
 
 def top_dropoff_locations(df, top_n=10):
     """
-    Return the busiest dropoff locations.
+    Identify the top drop-off locations based on trip count.
+
+    The function counts the number of trips ending at each
+    drop-off location and displays the ten busiest destinations.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        dropoff
     """
     lookup = load_zone_lookup()
 
@@ -90,7 +129,17 @@ def top_dropoff_locations(df, top_n=10):
 
 def correlation_matrix(df):
     """
-    Calculate correlation matrix for important numerical features.
+    Compute the correlation matrix for numerical features.
+
+    The function calculates Pearson correlation coefficients
+    between selected numerical variables and prints the
+    resulting correlation matrix.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        pandas.DataFrame: Correlation matrix of numerical features.
     """
 
     print("\n========== CORRELATION MATRIX ==========")
@@ -115,7 +164,17 @@ def correlation_matrix(df):
 
 def add_trip_duration(df):
     """
-    Create a trip duration column in minutes.
+     Create a new feature representing the trip duration in minutes.
+
+    The duration is calculated as the difference between the
+    drop-off and pickup timestamps.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        pandas.DataFrame: Dataset with a new
+        'trip_duration_minutes' column.
     """
 
     df = df.copy()
@@ -131,7 +190,18 @@ def add_trip_duration(df):
 
 def trip_duration_summary(df):
     """
-    Print summary statistics for trip duration.
+     Display summary statistics for trip durations.
+
+    This function prints descriptive statistics such as the
+    minimum, maximum, mean, median, and quartiles for the
+    trip duration feature.
+
+    Parameters:
+        df (pandas.DataFrame): Dataset containing the
+        'trip_duration_minutes' column.
+
+    Returns:
+        trip_duration_minutes.describe()
     """
 
     print("\n========== TRIP DURATION SUMMARY ==========")
@@ -143,7 +213,16 @@ def trip_duration_summary(df):
 def longest_trips(df, top_n=10):
 
     """
-    Return the longest taxi trips.
+    Display the longest taxi trips based on trip duration.
+
+    The function sorts the dataset in descending order of trip
+    duration and prints the top longest trips.
+
+    Parameters:
+        df (pandas.DataFrame): Taxi dataset.
+
+    Returns:
+        None
     """
 
     longest = (

@@ -4,7 +4,16 @@ import seaborn as sns
 
 def plot_fare_distribution(df):
     """
-    Plot fare distribution after filtering extreme values.
+    Create and save a histogram of taxi fare amounts.
+
+    This visualization shows the distribution of fare amounts,
+    helping identify common fare ranges and potential outliers.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
     """
 
     os.makedirs("images", exist_ok=True)
@@ -41,7 +50,16 @@ def plot_fare_distribution(df):
 
 def plot_trip_distance_distribution(df):
     """
-    Plot trip distance distribution.
+    Create and save a histogram of trip distances.
+
+    This visualization illustrates how taxi trip distances
+    are distributed across the dataset.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
     """
 
     distance = df[
@@ -76,11 +94,17 @@ def plot_trip_distance_distribution(df):
 def plot_passenger_distribution(df):
 
     """
-    Plot passenger count distribution.
-    """
+    Create and save a bar chart of passenger counts.
 
-    import os
-    import matplotlib.pyplot as plt
+    This visualization displays the frequency of trips
+    for each passenger count category.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
 
     os.makedirs("images", exist_ok=True)
 
@@ -121,11 +145,18 @@ def plot_passenger_distribution(df):
 def plot_trips_by_hour(df):
 
     """
-    Plot trips by pickup hour.
+    Create and save a bar chart showing the number of trips
+    for each hour of the day.
+
+    This visualization helps identify peak and off-peak
+    demand periods.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
     """
-
-    
-
     os.makedirs("images", exist_ok=True)
 
     hours = (
@@ -163,7 +194,16 @@ def plot_trips_by_hour(df):
 
 def plot_trips_by_day(df):
     """
-    Plot trips by day of the week.
+    Create and save a bar chart showing the number of trips
+    for each day of the week.
+
+    This visualization highlights weekly travel patterns.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
     """
     os.makedirs("images", exist_ok=True)
 
@@ -209,12 +249,18 @@ def plot_trips_by_day(df):
 
 def plot_average_fare_by_passenger(df):
     """
-    Plot average fare by passenger count.
+    Create and save a bar chart showing the average fare
+    for each passenger count.
+
+    This visualization compares fare amounts across
+    different passenger group sizes.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
     """
-
-    import os
-    import matplotlib.pyplot as plt
-
     os.makedirs("images", exist_ok=True)
 
     avg_fare = (
@@ -248,14 +294,21 @@ def plot_average_fare_by_passenger(df):
     plt.close()
 
     print("✓ Average fare chart saved")
+
 def plot_payment_types(df):
     """
-    Plot payment type distribution.
+    Create and save a pie chart showing the distribution
+    of taxi payment methods.
+
+    This visualization compares the frequency of each
+    payment type used by passengers.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
     """
-
-    import os
-    import matplotlib.pyplot as plt
-
     os.makedirs("images", exist_ok=True)
 
     payment_map = {
@@ -296,6 +349,18 @@ def plot_payment_types(df):
     print("✓ Payment type chart saved")
 
 def plot_top_pickup_locations(pickup_df):
+    """
+    Create and save a bar chart of the busiest pickup locations.
+
+    This visualization displays the top pickup zones
+    based on trip count.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
     os.makedirs("images", exist_ok=True)
 
     plt.figure(figsize=(10,6))
@@ -320,8 +385,20 @@ def plot_top_pickup_locations(pickup_df):
     print("✓ Top pickup locations saved")
 
 def plot_top_dropoff_locations(dropoff_df):
+    
+    """
+    Create and save a bar chart of the busiest drop-off locations.
 
+    This visualization displays the top destination zones
+    based on trip count.
 
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
+    os.makedirs("images", exist_ok=True)
     plt.figure(figsize=(10,6))
 
     plt.barh(
@@ -344,7 +421,19 @@ def plot_top_dropoff_locations(dropoff_df):
     print("✓ Top dropoff locations saved")
 
 def plot_correlation_heatmap(corr):
+    """
+    Create and save a correlation heatmap.
 
+    This visualization displays the relationships between
+    selected numerical variables using Pearson correlation
+    coefficients.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
     os.makedirs("images", exist_ok=True)
 
     plt.figure(figsize=(12,10))
@@ -366,9 +455,20 @@ def plot_correlation_heatmap(corr):
 
     print("✓ Correlation heatmap saved")
 
-
 def plot_trip_duration_distribution(df):
+    """
+    Create and save a histogram of trip durations.
 
+    This visualization shows the distribution of trip
+    durations after removing extremely long trips for
+    improved readability.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
     os.makedirs("images", exist_ok=True)
 
     # Filter only for visualization
@@ -421,7 +521,6 @@ def plot_weekday_weekend_fare(result):
 
     print("✓ Weekday vs Weekend fare chart saved")
 
-
 def plot_tip_rate_by_payment(tip_summary):
     os.makedirs("images", exist_ok=True)
 
@@ -445,6 +544,19 @@ def plot_tip_rate_by_payment(tip_summary):
     print("✓ Tip rate by payment type chart saved")
 
 def plot_average_trip_duration_by_day(duration_summary):
+    """
+    Create and save a bar chart of average trip duration
+    for each day of the week.
+
+    This visualization compares how average travel time
+    varies across different weekdays.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
     os.makedirs("images", exist_ok=True)
 
     plt.figure(figsize=(9,5))
@@ -468,8 +580,20 @@ def plot_average_trip_duration_by_day(duration_summary):
 
     print("✓ Average trip duration by day chart saved")
 
-
 def plot_fare_per_mile(summary):
+    """
+    Create and save a bar chart comparing average fare
+    per mile for short and long trips.
+
+    Trips are divided into two groups: under 2 miles
+    and 2 miles or more.
+
+    Parameters:
+        df (pandas.DataFrame): Cleaned taxi dataset.
+
+    Returns:
+        None
+    """
     os.makedirs("images", exist_ok=True)
 
     plt.figure(figsize=(6,5))
